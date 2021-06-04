@@ -188,7 +188,7 @@ def user_register(request, *args, **kwargs):
                 # return redirect('user_register')
                 
         # print(request.session.get_expiry_date())
-            
+        user.save()
         return redirect('user_login')
     else:
         form = RegistrationForm 
