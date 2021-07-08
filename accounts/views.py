@@ -30,6 +30,7 @@ import twilio
 from twilio.rest import Client
 import random
 import datetime
+from decouple import config
 
 
 def session_check(request):
@@ -611,7 +612,7 @@ def otp_login(request):
             otp = random.randint(100000, 999999)
             strotp = str(otp)
             account_sid = 'your-twilio-account-sid'
-            auth_token = 'your-twilio-auth-token'
+            auth_token = config('Auth_Token')
             client = Client(account_sid, auth_token)
 
             message = client.messages \
